@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دخول الإدارة | بنك الدم المصري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'glow': '0 0 20px rgba(239, 68, 68, 0.5)', 'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
+                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
+                </div>
+
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+            <div class="p-4 flex flex-col gap-2">
+                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
+                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
+                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+            </div>
+    </nav>
+
+    <main class="flex-grow pt-20 min-h-screen flex justify-center items-center">
+        <section class="py-16 w-full max-w-md px-4">
+            <div class="bg-white p-10 rounded-3xl shadow-card w-full border-t-4 border-slate-900 animate__animated animate__fadeInUp">
+                <div class="text-center mb-8">
+                    <i class="fa-solid fa-user-shield text-4xl text-slate-900 mb-4"></i>
+                    <h2 class="text-2xl font-bold">دخول الإدارة (الأدمن)</h2>
+                    <p class="text-slate-500 mt-2">قم بتسجيل الدخول للتحكم في البيانات</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <input type="password" id="adminPass" required placeholder="كلمة مرور الإدارة" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-slate-900 transition text-center">
+                    <button type="submit" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-slate-800 transition shadow-lg">
+                        دخول
+                    </button>
+                    <p class="text-xs text-slate-400 text-center">كلمة المرور التجريبية: admin123</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-white pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12 text-center md:text-right">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">بنك الدم المصري</h2>
+                    <p class="text-slate-400">مشروع تخرج يهدف لإنقاذ الأرواح وتسهيل عملية التبرع بالدم في كافة أنحاء مصر.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">المعلومات الطبية</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li><a href="terms.html" class="hover:text-white cursor-pointer">شروط التبرع بالدم</a></li>
+                        <li><a href="benefits.html" class="hover:text-white cursor-pointer">فوائد التبرع الصحية</a></li>
+                        <li><a href="risks.html" class="hover:text-white cursor-pointer">موانع التبرع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">تواصل معنا</h3>
+                    <p class="text-slate-300"><i class="fa-solid fa-phone text-red-500 ml-2"></i> الخط الساخن: 19999</p>
+                    <p class="text-slate-300 mt-2"><i class="fa-solid fa-envelope text-red-500 ml-2"></i> support@bloodbank.eg</p>
+                </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500">جميع الحقوق محفوظة &copy; 2026</div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/hospital.js"></script>
+</body>
+</html>
+

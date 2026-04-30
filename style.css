@@ -1,0 +1,65 @@
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f8fafc;
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ef4444;
+    border-radius: 10px;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.form-input {
+    transition: all 0.3s ease;
+    border: 2px solid #e2e8f0;
+}
+
+.form-input:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.modal-overlay {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.step-card {
+    border: 1px solid rgba(226, 232, 240, 0.5);
+}
+.step-card:hover {
+    transform: translateY(-10px);
+}
+
+.text-glow-red {
+    text-shadow: 0 0 40px rgba(239, 68, 68, 0.3);
+}
+
+.shadow-glow-red {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+.shadow-glow-blue {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+

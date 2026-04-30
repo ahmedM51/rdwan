@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موانع التبرع بالتفصيل | نبض مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --brand-primary: #ef4444;
+            --brand-secondary: #f97316;
+            --bg-soft: #f8fafc;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-soft);
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .icon-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .risk-card:hover .icon-box {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-red-200">
+                    <i class="fa-solid fa-droplet text-xl"></i>
+                </div>
+                <span class="text-xl font-black text-slate-900">بنك<span class="text-red-600">الدم</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-red-600 transition">الرئيسية</a>
+                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
+                    <a href="contact.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
+                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
+                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
+                </div>
+
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
+                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
+                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
+                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
+                <a href="benefits.html" class="p-3 font-bold text-slate-700">فوائد التبرع</a>
+                <a href="risks.html" class="p-3 font-bold text-slate-700">الموانع</a>
+                <a href="contact.html" class="p-3 font-bold text-slate-700">تواصل معنا</a>
+                <a href="hospital-dashboard.html" class="p-3 font-bold text-slate-700">المنشآت الطبية</a>
+                <a href="login.html" class="p-3 font-bold text-slate-700">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-40 pb-20 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path fill="#EF4444" d="M44.7,-76.4C58.1,-69.2,69.2,-58.1,76.4,-44.7C83.6,-31.3,86.9,-15.7,85.2,-0.9C83.6,13.8,77.1,27.7,68.2,39.6C59.3,51.5,48.1,61.4,35.1,68.7C22.1,76,7.3,80.7,-7.4,79.5C-22.1,78.3,-36.8,71.2,-49.2,61.7C-61.6,52.2,-71.7,40.3,-77.4,26.5C-83.1,12.7,-84.4,-3,-81.1,-17.8C-77.8,-32.6,-69.9,-46.5,-58.4,-54.6C-46.9,-62.7,-31.8,-65.1,-18,-71.4C-4.2,-77.7,8.4,-87.9,23.3,-88.4C38.2,-88.9,55.4,-79.7,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight text-slate-900">
+                موانع التبرع <br> <span class="gradient-text">بالتفصيل الكامل</span>
+            </h1>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto font-medium">
+                معرفتك بهذه الموانع تساعد في توفير وقتك وجهد طاقم التمريض، وتضمن وصول دم آمن لمن يحتاجه.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 pb-32">
+        
+        <!-- Interactive Tabs -->
+        <div class="max-w-5xl mx-auto mb-12">
+            <div class="flex p-1.5 bg-white rounded-2xl shadow-sm border border-slate-100 mb-10 overflow-x-auto">
+                <button onclick="switchTab('permanent')" id="btn-permanent" class="tab-btn min-w-[120px] flex-1 py-4 rounded-xl font-black text-sm transition-all bg-red-600 text-white shadow-lg">موانع دائمة</button>
+                <button onclick="switchTab('temporary')" id="btn-temporary" class="tab-btn min-w-[120px] flex-1 py-4 rounded-xl font-black text-sm transition-all text-slate-400 hover:text-slate-600">موانع مؤقتة</button>
+                <button onclick="switchTab('meds')" id="btn-meds" class="tab-btn min-w-[120px] flex-1 py-4 rounded-xl font-black text-sm transition-all text-slate-400 hover:text-slate-600">الأدوية</button>
+                <button onclick="switchTab('lifestyle')" id="btn-lifestyle" class="tab-btn min-w-[120px] flex-1 py-4 rounded-xl font-black text-sm transition-all text-slate-400 hover:text-slate-600">نمط الحياة</button>
+            </div>
+
+            <!-- Tab: Permanent (Daima) -->
+            <div id="permanent" class="tab-content active animate__animated animate__fadeIn">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Virus C & B -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-virus-slash text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">الفيروسات الكبدية</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">الإصابة السابقة بفيروس C أو B تمنع التبرع نهائياً حتى في حالة الشفاء التام.</p>
+                    </div>
+                    <!-- Heart Diseases -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-heart-pulse text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">الفشل القلبي</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">تاريخ من جلطات القلب أو اضطرابات الصمامات أو ضعف عضلة القلب.</p>
+                    </div>
+                    <!-- Cancer -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-biohazard text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">الأورام الخبيثة</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">أي تاريخ مع السرطانات وخاصة أورام الدم (لوكيميا) أو الغدد اللمفاوية.</p>
+                    </div>
+                    <!-- Chronic Kidney -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-hospital-user text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">الفشل الكلوي</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">مرضى الفشل الكلوي المزمن أو من يخضعون لغسيل كلوي دوري.</p>
+                    </div>
+                    <!-- HIV -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-shield-virus text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">نقص المناعة (الإيدز)</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">الإصابة بفيروس HIV أو السلوكيات عالية الخطورة لانتقال العدوى.</p>
+                    </div>
+                    <!-- Epilepsy -->
+                    <div class="risk-card glass-card p-6 rounded-[2rem] hover:shadow-xl transition-all border-r-4 border-red-500">
+                        <div class="icon-box w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-brain text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-900">الصرع المزمن</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">النوبات الصرعية المتكررة التي تتطلب أدوية دائمة تمنع التبرع.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Temporary (Moaqat) -->
+            <div id="temporary" class="tab-content animate__animated animate__fadeIn">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <span class="text-lg font-black">1</span>
+                            <span class="text-[8px] font-bold">عام</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">نقل دم سابق / وشم</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">انتظر سنة بعد تلقي دم أو عمل تاتو (وشم) أو وخز إبر صينية.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <span class="text-lg font-black">6</span>
+                            <span class="text-[8px] font-bold">أشهر</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">الجراحات المتوسطة</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">بعد العمليات التي تتطلب تخدير كلي وفترة نقاهة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <span class="text-lg font-black">4</span>
+                            <span class="text-[8px] font-bold">أسابيع</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">التطعيمات (فيروسات حية)</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">مثل تطعيم الحصبة، النكاف، أو شلل الأطفال الفموي.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <span class="text-lg font-black">72</span>
+                            <span class="text-[8px] font-bold">ساعة</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">تنظيف أو حشو الأسنان</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">إجراءات الأسنان البسيطة تتطلب انتظاراً قصيراً للتأكد من عدم وجود بكتيريا.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <i class="fa-solid fa-temperature-three-quarters text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">الحمى والإنفلونزا</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">يجب أن تكون معافى تماماً وبدون أعراض لمدة 48 ساعة على الأقل.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex flex-col items-center justify-center shrink-0">
+                            <i class="fa-solid fa-person-breastfeeding text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">الرضاعة الطبيعية</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">يُفضل الانتظار حتى انتظام الرضاعة أو مرور 6 أشهر بعد الولادة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Medications (Adwiya) -->
+            <div id="meds" class="tab-content animate__animated animate__fadeIn">
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-red-600 font-bold mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-pills"></i> أدوية تمنع التبرع مؤقتاً
+                            </h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-red-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span><strong>المضادات الحيوية:</strong> يجب الانتظار 7 أيام بعد آخر جرعة.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-red-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span><strong>الأسبرين:</strong> يمنع التبرع بـ (الصفائح الدموية) فقط لمدة 48 ساعة.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-red-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span><strong>أدوية حب الشباب (Roaccutane):</strong> تتطلب انتظار شهر كامل.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-red-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span><strong>مميعات الدم (Warfarin):</strong> تمنع التبرع حتى استقرار الحالة وإيقاف الدواء.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl">
+                            <h4 class="text-green-600 font-bold mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-check-double"></i> أدوية مسموح بها غالباً
+                            </h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span>أدوية ضغط الدم المستقر.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span>حبوب منع الحمل.</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span>مضادات الحساسية العادية (Antihistamines).</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-xs text-slate-600">
+                                    <div class="w-1.5 h-1.5 bg-green-400 rounded-full mt-1.5 shrink-0"></div>
+                                    <span>الفيتامينات والمكملات الغذائية.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Lifestyle (Nammat El Hayat) -->
+            <div id="lifestyle" class="tab-content animate__animated animate__fadeIn">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-8 rounded-[2.5rem] bg-slate-900 text-white relative overflow-hidden group">
+                        <i class="fa-solid fa-weight-hanging absolute -bottom-4 -right-4 text-9xl opacity-10 group-hover:scale-110 transition-transform"></i>
+                        <h4 class="text-xl font-bold mb-3">الوزن أقل من 50 كجم</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">التبرع بـ 450 مل من الدم قد يسبب هبوطاً حاداً للأشخاص دون هذا الوزن، لذا يُمنع التبرع لحمايتهم.</p>
+                    </div>
+                    <div class="p-8 rounded-[2.5rem] bg-red-600 text-white relative overflow-hidden group">
+                        <i class="fa-solid fa-droplet-slash absolute -bottom-4 -right-4 text-9xl opacity-10 group-hover:scale-110 transition-transform"></i>
+                        <h4 class="text-xl font-bold mb-3">الأنيميا (فقر الدم)</h4>
+                        <p class="text-red-100 text-sm leading-relaxed">إذا كانت نسبة الهيموجلوبين أقل من 12.5 للنساء أو 13.5 للرجال، سيتم تأجيلك حتى تتحسن النسبة.</p>
+                    </div>
+                    <div class="p-8 rounded-[2.5rem] bg-white border border-slate-100 text-slate-900 relative overflow-hidden group shadow-sm">
+                        <i class="fa-solid fa-wine-glass absolute -bottom-4 -right-4 text-9xl opacity-5 group-hover:scale-110 transition-transform text-slate-900"></i>
+                        <h4 class="text-xl font-bold mb-3">الكحوليات</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">يجب عدم تعاطي أي كحوليات قبل 24-48 ساعة من التبرع لضمان كفاءة الكبد وجودة الدم.</p>
+                    </div>
+                    <div class="p-8 rounded-[2.5rem] bg-white border border-slate-100 text-slate-900 relative overflow-hidden group shadow-sm">
+                        <i class="fa-solid fa-bed absolute -bottom-4 -right-4 text-9xl opacity-5 group-hover:scale-110 transition-transform text-slate-900"></i>
+                        <h4 class="text-xl font-bold mb-3">قلة النوم</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed">النوم أقل من 6 ساعات في الليلة السابقة للتبرع قد يعرضك للإغماء أثناء أو بعد العملية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Banner -->
+        <div class="max-w-4xl mx-auto p-1 bg-gradient-to-r from-red-500 to-orange-500 rounded-[2.5rem] mt-20">
+            <div class="bg-white rounded-[2.4rem] p-8 md:p-12 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 rounded-full text-xs font-bold mb-6">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    ملاحظة طبية نهائية
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mb-4">كل حالة هي حالة خاصة</h3>
+                <p class="text-slate-500 max-w-xl mx-auto text-sm leading-relaxed mb-8">
+                    المعلومات أعلاه هي قواعد عامة. في يوم التبرع، سيقوم الطبيب المختص بمراجعة تاريخك المرضي وفحصك بدقة. لا تتردد في ذكر أي تفاصيل طبية حتى لو بدت بسيطة.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button class="bg-red-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-red-700 transition shadow-lg shadow-red-200">ابدأ الفحص الذكي</button>
+                    <button class="bg-slate-100 text-slate-700 px-8 py-4 rounded-2xl font-bold hover:bg-slate-200 transition">تواصل معنا للاستفسار</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="py-12 bg-white border-t border-slate-100">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="text-slate-400 hover:text-red-600 text-xl transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-slate-400 hover:text-red-600 text-xl transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-slate-400 hover:text-red-600 text-xl transition"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            <p class="text-slate-400 text-[10px] font-medium">© 2026 مبادرة نبض مصر - منصة التوعية بالتبرع بالدم. يتم تحديث البيانات دورياً وفقاً لمنظمة الصحة العالمية.</p>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'shadow-lg');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Activate target
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('bg-red-600', 'text-white', 'shadow-lg');
+        }
+    </script>
+
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="fixed bottom-6 left-6 z-[90]">
+        <button onclick="toggleChatbot()" class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-glow-red flex items-center justify-center text-white text-2xl hover:scale-110 transition transform">
+            <i class="fa-solid fa-robot" id="chatbotIcon"></i>
+        </button>
+        <div id="chatbotPanel" class="hidden absolute bottom-20 left-0 w-80 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-red-600 to-red-700 p-4 text-white">
+                <h4 class="font-bold"><i class="fa-solid fa-robot ml-2"></i> مساعد بنك الدم</h4>
+                <p class="text-xs text-red-100">أسئلني عن أي شيء!</p>
+            </div>
+            <div id="chatbotMessages" class="h-64 overflow-y-auto p-4 space-y-3 bg-slate-50">
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700">
+                        مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟
+                    </div>
+            </div>
+            <div class="p-3 bg-white border-t border-slate-100 flex gap-2">
+                <input type="text" id="chatbotInput" placeholder="اكتب رسالتك..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none text-sm text-right" onkeypress="if(event.key==='Enter')sendChatbotMessage()">
+                <button onclick="sendChatbotMessage()" class="w-10 h-10 bg-red-600 text-white rounded-xl flex items-center justify-center hover:bg-red-700 transition">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+    </div>
+
+
+    <script>
+        function toggleChatbot() {
+            const panel = document.getElementById('chatbotPanel');
+            const icon = document.getElementById('chatbotIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-robot' : 'fa-solid fa-xmark';
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const container = document.getElementById('chatbotMessages');
+            
+            container.innerHTML += `
+                <div class="flex gap-2 flex-row-reverse">
+                    <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center text-slate-600 shrink-0">
+                        <i class="fa-solid fa-user text-xs"></i>
+                    </div>
+                    <div class="bg-red-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm">
+                        ${msg}
+                    </div>
+            `;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => {
+                const reply = getChatbotReply(msg);
+                container.innerHTML += `
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0">
+                            <i class="fa-solid fa-robot text-xs"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700">
+                            ${reply}
+                        </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+            }, 600);
+        }
+
+        function getChatbotReply(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('مرحب') || lower.includes('سلام') || lower.includes('هلا')) {
+                return 'أهلاً وسهلاً! 🌟 أنا هنا لمساعدتك في أي استفسار عن التبرع بالدم.';
+            }
+            if (lower.includes('تبرع') || lower.includes('دم')) {
+                return 'التبرع بالدم ينقذ حياة! 💉 يمكنك التسجيل كمتبرع من صفحة "سجل الآن" أو البحث عن متبرعين من صفحة البحث.';
+            }
+            if (lower.includes('فصيلة') || lower.includes('نوع الدم')) {
+                return 'نحن ندعم جميع فصائل الدم: A+, A-, B+, B-, AB+, AB-, O+, O-. يمكنك البحث عن فصيلتك المطلوبة في صفحة البحث.';
+            }
+            if (lower.includes('مستشفى') || lower.includes('مستشفيات')) {
+                return 'يمكن للمستشفيات التسجيل في منصتنا وإدارة مخزون الدم. اذهب إلى "تسجيل مستشفى" لمعرفة المزيد.';
+            }
+            if (lower.includes('شروط') || lower.includes('متطلب')) {
+                return 'شروط التبرع: العمر 18-65، الوزن +50 كجم، وعدم وجود أمراض معدية. راجع صفحة "شروط التبرع" للتفاصيل.';
+            }
+            if (lower.includes('اتصل') || lower.includes('تواصل') || lower.includes('هاتف')) {
+                return 'يمكنك التواصل معنا عبر الخط الساخن: 19999 📞 أو البريد: support@bloodbank.eg';
+            }
+            if (lower.includes('موقع') || lower.includes('عنوان')) {
+                return 'مقرنا: القاهرة - مصر الجديدة - شارع العروبة 📍';
+            }
+            if (lower.includes('ساعات') || lower.includes('مواعيد')) {
+                return 'نحن متواجدون على مدار 24 ساعة، 7 أيام في الأسبوع! ⏰';
+            }
+            if (lower.includes('شكر') || lower.includes('شكراً')) {
+                return 'العفو! 🙏 شكراً لك على اهتمامك بإنقاذ الأرواح.';
+            }
+            return 'شكراً لسؤالك! 🤔 يمكنك زيارة صفحة "تواصل معنا" للمزيد من المساعدة، أو سأحاول مساعدتك بأفضل ما لدي.';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إنشاء حساب جديد | بنك الدم المصري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'glow': '0 0 20px rgba(239, 68, 68, 0.5)', 'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
+                    <a href="contact.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
+                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
+                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
+                </div>
+
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
+                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
+                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
+                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
+                <a href="benefits.html" class="p-3 font-bold text-slate-700">فوائد التبرع</a>
+                <a href="risks.html" class="p-3 font-bold text-slate-700">الموانع</a>
+                <a href="contact.html" class="p-3 font-bold text-slate-700">تواصل معنا</a>
+                <a href="hospital-dashboard.html" class="p-3 font-bold text-slate-700">المنشآت الطبية</a>
+                <a href="login.html" class="p-3 font-bold text-slate-700">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 min-h-screen flex justify-center items-center">
+        <div class="bg-white p-10 rounded-3xl shadow-card w-full max-w-lg text-center animate__animated animate__fadeInUp mx-4">
+            <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6 shadow-glow-red">
+                <i class="fa-solid fa-user-plus text-3xl text-white"></i>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 mb-2">إنشاء حساب جديد</h2>
+            <p class="text-slate-500 mb-8">انضم لمنصتنا وكن جزءاً من منقذي الأرواح</p>
+
+            <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-5 text-right">
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-700">الاسم بالكامل <span class="text-red-500">*</span></label>
+                    <input type="text" id="signupName" required placeholder="أدخل اسمك بالكامل" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-700">البريد الإلكتروني <span class="text-red-500">*</span></label>
+                    <input type="email" id="signupEmail" required placeholder="example@email.com" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-700">كلمة المرور <span class="text-red-500">*</span></label>
+                    <input type="password" id="signupPassword" required placeholder="أدخل كلمة مرور قوية" minlength="6" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-700">رقم الهاتف <span class="text-red-500">*</span></label>
+                    <input type="tel" id="signupPhone" required placeholder="01xxxxxxxxx" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-slate-700">المدينة</label>
+                        <select id="signupCity" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                            <option>القاهرة</option>
+                            <option>الجيزة</option>
+                            <option>الإسكندرية</option>
+                            <option>المنصورة</option>
+                            <option>أسيوط</option>
+                            <option>طنطا</option>
+                            <option>الشرقية</option>
+                            <option>الغربية</option>
+                            <option>الدقهلية</option>
+                            <option>كفر الشيخ</option>
+                            <option>البحيرة</option>
+                            <option>سوهاج</option>
+                            <option>قنا</option>
+                            <option>الأقصر</option>
+                            <option>أسوان</option>
+                            <option>بورسعيد</option>
+                            <option>السويس</option>
+                            <option>دمياط</option>
+                            <option>الإسماعيلية</option>
+                            <option>الفيوم</option>
+                            <option>بني سويف</option>
+                            <option>المنيا</option>
+                            <option>قليوبية</option>
+                            <option>مطروح</option>
+                            <option>شمال سيناء</option>
+                            <option>جنوب سيناء</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-slate-700">فصيلة الدم</label>
+                        <select id="signupBlood" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-bold py-4 rounded-xl shadow-lg hover:from-red-700 hover:to-red-800 transition transform hover:-translate-y-0.5">
+                    إنشاء الحساب
+                </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-slate-100 text-slate-500 text-sm">
+                <p>لديك حساب بالفعل؟ <a href="login.html" class="text-red-600 font-bold hover:underline">تسجيل الدخول</a></p>
+                <p class="mt-2">أو <a href="register.html" class="text-red-600 font-bold hover:underline">سجل كمتبرع بالتفصيل</a></p>
+                <p class="mt-1">أو <a href="hospital-register.html" class="text-blue-600 font-bold hover:underline">سجل كمستشفى</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-white pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12 text-center md:text-right">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">بنك الدم المصري</h2>
+                    <p class="text-slate-400">مشروع تخرج يهدف لإنقاذ الأرواح وتسهيل عملية التبرع بالدم في كافة أنحاء مصر.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">المعلومات الطبية</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li><a href="terms.html" class="hover:text-white cursor-pointer">شروط التبرع بالدم</a></li>
+                        <li><a href="benefits.html" class="hover:text-white cursor-pointer">فوائد التبرع الصحية</a></li>
+                        <li><a href="risks.html" class="hover:text-white cursor-pointer">موانع التبرع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">تواصل معنا</h3>
+                    <p class="text-slate-300"><i class="fa-solid fa-phone text-red-500 ml-2"></i> الخط الساخن: 19999</p>
+                    <p class="text-slate-300 mt-2"><i class="fa-solid fa-envelope text-red-500 ml-2"></i> support@bloodbank.eg</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500">جميع الحقوق محفوظة &copy; 2026</div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script type="module">
+        import { firebaseRegisterEmail, ensureUserProfile } from './js/firebase.js';
+        window.firebaseRegisterEmail = firebaseRegisterEmail;
+        window.ensureFirebaseUserProfile = ensureUserProfile;
+    </script>
+    <script src="js/signup.js"></script>
+
+</body>
+</html>
+

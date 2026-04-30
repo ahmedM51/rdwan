@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تسجيل الدخول | بنك الدم المصري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'glow': '0 0 20px rgba(239, 68, 68, 0.5)', 'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+        .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
+                    <a href="contact.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
+                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                    <a href="login.html" class="font-bold text-red-600 transition">دخول</a>
+                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
+                </div>
+
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
+                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
+                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
+                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
+                <a href="benefits.html" class="p-3 font-bold text-slate-700">فوائد التبرع</a>
+                <a href="risks.html" class="p-3 font-bold text-slate-700">الموانع</a>
+                <a href="contact.html" class="p-3 font-bold text-slate-700">تواصل معنا</a>
+                <a href="hospital-dashboard.html" class="p-3 font-bold text-slate-700">المنشآت الطبية</a>
+                <a href="login.html" class="p-3 font-bold text-slate-700">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 min-h-screen flex justify-center items-center">
+        <div class="bg-white p-10 rounded-3xl shadow-card w-full max-w-lg text-center animate__animated animate__fadeInUp mx-4">
+            <i class="fa-solid fa-lock text-4xl text-red-500 mb-6"></i>
+            <h2 class="text-2xl font-bold mb-2">تسجيل الدخول</h2>
+            <p class="text-slate-500 mb-6">اختر نوع الحساب للدخول</p>
+
+            <!-- Quick Access Buttons -->
+            <div class="grid grid-cols-3 gap-3 mb-8">
+                <button onclick="setLoginMode('user')" id="btnLoginUser" class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-red-600 bg-red-50 text-red-700 font-bold transition hover:shadow-md">
+                    <i class="fa-solid fa-user text-2xl"></i>
+                    <span>مستخدم</span>
+                </button>
+                <button onclick="setLoginMode('hospital')" id="btnLoginHospital" class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-slate-200 text-slate-600 font-bold transition hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50">
+                    <i class="fa-solid fa-hospital text-2xl"></i>
+                    <span>مستشفى</span>
+                </button>
+                <button onclick="setLoginMode('admin')" id="btnLoginAdmin" class="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-slate-200 text-slate-600 font-bold transition hover:border-slate-900 hover:text-slate-900 hover:bg-slate-100">
+                    <i class="fa-solid fa-user-shield text-2xl"></i>
+                    <span>أدمن</span>
+                </button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 text-right">
+                <div id="loginFields">
+                    <label class="block text-sm font-bold mb-2 text-slate-700">البريد الإلكتروني / اسم المستخدم</label>
+                    <input type="text" id="loginUser" required placeholder="أدخل البريد أو اسم المستخدم" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-slate-700">كلمة المرور</label>
+                    <input type="password" id="loginPass" required placeholder="أدخل كلمة المرور" class="form-input w-full px-4 py-3 rounded-xl outline-none text-right bg-slate-50 border border-slate-200 focus:border-red-500 transition">
+                </div>
+                <button type="submit" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-red-600 transition shadow-lg">دخول</button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-slate-100">
+                <a href="signup.html" class="block w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-bold py-3 rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg mb-3">
+                    <i class="fa-solid fa-user-plus ml-2"></i> إنشاء حساب جديد
+                </a>
+                <a href="hospital-register.html" class="block w-full bg-blue-50 text-blue-700 font-bold py-3 rounded-xl hover:bg-blue-100 transition">
+                    <i class="fa-solid fa-hospital ml-2"></i> تسجيل كمستشفى
+                </a>
+                <p class="text-slate-400 text-xs mt-3">(تسجيل المستشفى يتطلب موافقة الأدمن)</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-white pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12 text-center md:text-right">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">بنك الدم المصري</h2>
+                    <p class="text-slate-400">مشروع تخرج يهدف لإنقاذ الأرواح وتسهيل عملية التبرع بالدم في كافة أنحاء مصر.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">المعلومات الطبية</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li><a href="terms.html" class="hover:text-white cursor-pointer">شروط التبرع بالدم</a></li>
+                        <li><a href="benefits.html" class="hover:text-white cursor-pointer">فوائد التبرع الصحية</a></li>
+                        <li><a href="risks.html" class="hover:text-white cursor-pointer">موانع التبرع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">تواصل معنا</h3>
+                    <p class="text-slate-300"><i class="fa-solid fa-phone text-red-500 ml-2"></i> الخط الساخن: 19999</p>
+                    <p class="text-slate-300 mt-2"><i class="fa-solid fa-envelope text-red-500 ml-2"></i> support@bloodbank.eg</p>
+                </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500">جميع الحقوق محفوظة &copy; 2026</div>
+        </div>
+    </footer>
+
+    <!-- Welcome Seal Modal -->
+    <div id="welcomeSeal" class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-[2.5rem] p-10 max-w-sm w-full mx-4 text-center shadow-2xl animate__animated animate__zoomIn">
+            <div class="w-28 h-28 bg-gradient-to-br from-red-500 via-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6 shadow-glow-red heartbeat">
+                <i class="fa-solid fa-heart-pulse text-5xl text-white"></i>
+            </div>
+            <h3 class="text-3xl font-black text-slate-900 mb-2">مرحباً بك!</h3>
+            <p class="text-slate-500 mb-6 text-lg">مرحباً بك في موقعنا</p>
+            <div class="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-4 mb-6 border border-red-100">
+                <p class="text-red-700 font-bold text-sm" id="welcomeUserName">تم تسجيل الدخول بنجاح</p>
+            </div>
+            <button onclick="closeWelcomeSeal()" class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-bold py-3 rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg">
+                استمرار <i class="fa-solid fa-arrow-left mr-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="fixed bottom-6 left-6 z-[90]">
+        <button onclick="toggleChatbot()" class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-glow-red flex items-center justify-center text-white text-2xl hover:scale-110 transition transform">
+            <i class="fa-solid fa-robot" id="chatbotIcon"></i>
+        </button>
+        <div id="chatbotPanel" class="hidden absolute bottom-20 left-0 w-96 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-red-600 to-red-700 p-4 text-white flex justify-between items-center">
+                <div>
+                    <h4 class="font-bold"><i class="fa-solid fa-robot ml-2"></i> مساعد بنك الدم الذكي</h4>
+                    <p class="text-xs text-red-100">أسئلني عن أي شيء! أنا هنا لمساعدتك 24/7</p>
+                </div>
+                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            </div>
+            <div id="chatbotMessages" class="h-80 overflow-y-auto p-4 space-y-3 bg-slate-50">
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700 max-w-[85%]">
+                        مرحباً! انا مساعد بنك الدم الذكي. يمكنني الاجابة على جميع اسئلتك عن التبرع بالدم، فصائل الدم، الشروط والموانع، وكيفية استخدام المنصة. كيف يمكنني مساعدتك اليوم؟
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t border-slate-100 flex gap-2">
+                <input type="text" id="chatbotInput" placeholder="اكتب رسالتك هنا..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none text-sm text-right focus:border-red-500 transition" onkeypress="if(event.key==='Enter')sendChatbotMessage()">
+                <button onclick="sendChatbotMessage()" class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 text-white rounded-xl flex items-center justify-center hover:from-red-600 hover:to-red-800 transition shadow-md">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/hospital.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script type="module">
+        import { onAuth, firebaseLoginEmail, firebaseLogout, getUserProfile, ensureUserProfile } from './js/firebase.js';
+        window.onFirebaseAuth = onAuth;
+        window.firebaseLoginEmail = firebaseLoginEmail;
+        window.firebaseLogout = firebaseLogout;
+        window.getFirebaseUserProfile = getUserProfile;
+        window.ensureFirebaseUserProfile = ensureUserProfile;
+    </script>
+    <script>
+        let currentLoginMode = 'user';
+        let welcomeRedirectUrl = 'index.html';
+
+        function setLoginMode(mode) {
+            currentLoginMode = mode;
+            const btnUser = document.getElementById('btnLoginUser');
+            const btnHospital = document.getElementById('btnLoginHospital');
+            const btnAdmin = document.getElementById('btnLoginAdmin');
+            const userInput = document.getElementById('loginUser');
+
+            [btnUser, btnHospital, btnAdmin].forEach(btn => {
+                btn.className = 'flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-slate-200 text-slate-600 font-bold transition hover:shadow-md';
+            });
+
+            if (mode === 'user') {
+                btnUser.className = 'flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-red-600 bg-red-50 text-red-700 font-bold transition shadow-md';
+                userInput.placeholder = 'ادخل البريد الالكتروني او اسم المستخدم';
+            } else if (mode === 'hospital') {
+                btnHospital.className = 'flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold transition shadow-md';
+                userInput.placeholder = 'ادخل البريد الالكتروني او اسم المستشفى';
+            } else {
+                btnAdmin.className = 'flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-slate-900 bg-slate-100 text-slate-900 font-bold transition shadow-md';
+                userInput.placeholder = 'ادخل كلمة مرور الادمن مباشرة';
+            }
+        }
+
+        function showWelcomeSeal(userName, redirectUrl) {
+            welcomeRedirectUrl = redirectUrl;
+            document.getElementById('welcomeUserName').textContent = 'مرحباً ' + userName + '  تم تسجيل دخولك بنجاح!';
+            document.getElementById('welcomeSeal').classList.remove('hidden');
+        }
+
+        function closeWelcomeSeal() {
+            document.getElementById('welcomeSeal').classList.add('hidden');
+            window.location.href = welcomeRedirectUrl;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const userVal = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+
+            // Admin demo fallback (kept as-is)
+            if (currentLoginMode === 'admin') {
+                if (pass === 'admin123') {
+                    setAdminLoggedIn(true);
+                    login('admin', { name: 'المدير', role: 'admin' });
+                    showWelcomeSeal('ايها المدير', 'admin-dashboard.html');
+                } else {
+                    showToast('كلمة المرور خاطئة!', 'error');
+                }
+                return;
+            }
+
+            // If Firebase isn't configured, use legacy localStorage logic
+            if (!window.FIREBASE_CONFIG || !window.firebaseLoginEmail || !window.getFirebaseUserProfile) {
+                if (currentLoginMode === 'user') {
+                    const donors = getDonors();
+                    const donor = donors.find(d => (d.email === userVal || d.fullName === userVal) && d.password === pass);
+                    if (donor) {
+                        login('donor', donor);
+                        showWelcomeSeal(donor.fullName, 'user-dashboard.html');
+                    } else {
+                        showToast('البيانات غير صحيحة، حاول مرة اخرى او قم بالتسجيل اولاً', 'error');
+                    }
+                    return;
+                }
+
+                if (currentLoginMode === 'hospital') {
+                    const hospitals = getHospitals();
+                    const hospital = hospitals.find(h => (h.email === userVal || h.name === userVal) && h.password === pass);
+                    if (hospital) {
+                        login('hospital', hospital);
+                        showWelcomeSeal(hospital.name, 'hospital-dashboard.html');
+                    } else {
+                        showToast('البيانات غير صحيحة او المستشفى غير معتمدة بعد', 'error');
+                    }
+                    return;
+                }
+                return;
+            }
+
+            // Firebase email/password login
+            (async () => {
+                try {
+                    const user = await window.firebaseLoginEmail(userVal, pass);
+                    const profile = await window.getFirebaseUserProfile(user.uid);
+
+                    if (!profile || !profile.role) {
+                        showToast('حسابك غير مكتمل (role غير موجود). تواصل مع الأدمن.', 'error');
+                        await window.firebaseLogout();
+                        return;
+                    }
+
+                    if (currentLoginMode === 'user' && profile.role !== 'donor') {
+                        showToast('هذا الحساب ليس حساب مستخدم.', 'error');
+                        await window.firebaseLogout();
+                        return;
+                    }
+                    if (currentLoginMode === 'hospital' && profile.role !== 'hospital') {
+                        showToast('هذا الحساب ليس حساب مستشفى.', 'error');
+                        await window.firebaseLogout();
+                        return;
+                    }
+
+                    // Cache legacy auth shape for navbar compatibility
+                    login(profile.role, profile);
+                    const name = profile.fullName || profile.name || 'مستخدم';
+                    const redirect = profile.role === 'hospital' ? 'hospital-dashboard.html' : (profile.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html');
+                    showWelcomeSeal(name, redirect);
+                } catch (e) {
+                    const msg = (e && e.message) ? e.message : 'فشل تسجيل الدخول';
+                    showToast(msg, 'error');
+                }
+            })();
+        }
+
+        // Chatbot functions
+        function toggleChatbot() {
+            const panel = document.getElementById('chatbotPanel');
+            const icon = document.getElementById('chatbotIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-robot' : 'fa-solid fa-xmark';
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('chatbotMessages');
+            const id = 'typing-' + Date.now();
+            container.innerHTML += '<div id="' + id + '" class="flex gap-2"><div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-robot text-xs"></i></div><div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm"><div class="flex gap-1"><div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div><div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div><div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div></div>';
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const container = document.getElementById('chatbotMessages');
+            
+            container.innerHTML += '<div class="flex gap-2 flex-row-reverse"><div class="w-8 h-8 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-white shrink-0"><i class="fa-solid fa-user text-xs"></i></div><div class="bg-gradient-to-r from-red-600 to-red-700 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm max-w-[85%]">' + msg + '</div>';
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            const typingId = showTypingIndicator();
+
+            setTimeout(function() {
+                removeTypingIndicator(typingId);
+                const reply = getChatbotReply(msg);
+                container.innerHTML += '<div class="flex gap-2"><div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-robot text-xs"></i></div><div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700 max-w-[85%] leading-relaxed">' + reply + '</div>';
+                container.scrollTop = container.scrollHeight;
+            }, 1200 + Math.random() * 800);
+        }
+
+        function getChatbotReply(msg) {
+            const lower = msg.toLowerCase().replace(/[ًٌٍَُِّْ]/g, '');
+            
+            if (lower.includes('مرحب') || lower.includes('سلام') || lower.includes('هلا') || lower.includes('اهلا') || lower.includes('هاي') || lower.includes('حياك')) {
+                return 'اهلاً وسهلاً!  انا مساعد بنك الدم الذكي، متواجد لمساعدتك في اي استفسار عن التبرع بالدم، الفصائل، الشروط، او كيفية استخدام المنصة. ما هو سؤالك؟';
+            }
+            
+            if (lower.includes('تبرع') || lower.includes('تبرعات') || lower.includes('التبرع')) {
+                return 'التبرع بالدم هو عمل انساني نبيل ينقذ حياة الملايين سنوياً! <br>في منصتنا يمكنك:<br>• التسجيل كمتبرع عبر صفحة "سجل الان"<br>• البحث عن متبرعين محتاجين لفصيلتك<br>• طلب دم طارئ في حالات الطوارئ<br>• رؤية المستشفيات التي تحتاج فصيلة دمك<br>هل تريد معرفة شروط التبرع؟';
+            }
+            
+            if (lower.includes('فصيلة') || lower.includes('فصائل') || lower.includes('نوع الدم') || lower.includes('دمي')) {
+                return 'فصائل الدم المدعومة في منصتنا:<br><b> فصائل الدم:</b><br>• A+  و  A-<br>• B+  و  B-<br>• AB+  و  AB-<br>• O+  و  O-<br><b> فصيلة O-</b> هي متبرع عام (Universal Donor) - يمكنها التبرع لاي فصيلة!<br><b> فصيلة AB+</b> هي متلقي عام (Universal Recipient) - يمكنها استقبال اي فصيلة!<br>يمكنك البحث عن فصيلتك في صفحة البحث.';
+            }
+            
+            if (lower.includes('شروط') || lower.includes('متطلب') || lower.includes('مؤهل') || lower.includes('عمر') || lower.includes('وزن')) {
+                return '<b> شروط التبرع بالدم الاساسية:</b><br>• العمر: 18-65 سنة<br>• الوزن: 50 كجم فما فوق<br>• ضغط الدم ضمن المعدل الطبيعي<br>• نسبة الهيموجلوبين لا تقل عن 12.5 جرام<br>• التبرع الاخير قبل 3 اشهر على الاقل<br>• عدم وجود امراض معدية<br>• عدم تناول ادوية معينة<br>راجع صفحة <b>شروط التبرع</b> للتفاصيل الكاملة.';
+            }
+            
+            if (lower.includes('مانع') || lower.includes('ممنوع') || lower.includes('ممنوعات') || lower.includes('مرض') || lower.includes('امراض')) {
+                return '<b> موانع التبرع بالدم:</b><br><u>موانع دائمة:</u><br>• فيروس الكبد B او C<br>• الايدز (HIV)<br>• مرض الدم الوراثي<br><u>موانع مؤقتة:</u><br>• الحمى او العدوى النشطة<br>• الحمل والرضاعة<br>• اجراء عملية جراحية حديثة<br>• تناول بعض الادوية<br>راجع صفحة <b>الموانع</b> للقائمة الكاملة.';
+            }
+            
+            if (lower.includes('فايدة') || lower.includes('منفعة') || lower.includes('صحة') || lower.includes('صحي')) {
+                return '<b> فوائد التبرع بالدم:</b><br>• تحفيز نخاع العظم على انتاج خلايا دم جديدة<br>• تقليل مخاطر امراض القلب والاوعية الدموية<br>• خفض مستويات الحديد في الدم<br>• كشف مبكر عن بعض الامراض (فحص مجاني)<br>• الشعور بالسعادة والرضا النفسي<br>• حرق سعرات حرارية (حوالي 650 سعرة)<br>• المساهمة في انقاذ حياة انسان!';
+            }
+            
+            if (lower.includes('مستشفى') || lower.includes('مستشفيات')) {
+                return 'يمكن للمستشفيات التسجيل في منصتنا وادارة مخزون الدم الخاص بها. اذهب الى "تسجيل مستشفى" لمعرفة المزيد.<br>المستشفيات يمكنها:<br>• ادراج فصائل الدم المتاحة<br>• رفع طلبات استغاثة للفصائل الناقصة<br>• رؤية المتبرعين المتاحين<br>• ادارة قائمة المرضى في الانتظار';
+            }
+            
+            if (lower.includes('تسجيل') || lower.includes('حساب') || lower.includes('عضوية')) {
+                return 'للتسجيل في المنصة:<br><b>كمتبرع/مستخدم:</b> اذهب لصفحة "سجل الان" واملأ بياناتك الشخصية وفصيلة دمك.<br><b>كمستشفى:</b> اذهب لصفحة "تسجيل مستشفى" واملأ بيانات المستشفى والترخيص. يتطلب موافقة الادمن.';
+            }
+            
+            if (lower.includes('بحث') || lower.includes('دور') || lower.includes('لاقي')) {
+                return 'يمكنك البحث عن:<br>• <b>متبرعين</b> حسب فصيلة الدم والمدينة<br>• <b>مستشفيات</b> حسب فصيلة الدم المتاحة<br>اذهب لصفحة "البحث عن متبرع" واختر الفلاتر المناسبة.';
+            }
+            
+            if (lower.includes('اتصل') || lower.includes('تواصل') || lower.includes('هاتف') || lower.includes('رقم')) {
+                return 'يمكنك التواصل معنا عبر:<br>• الخط الساخن: <b>19999</b> <br>• البريد الالكتروني: <b>support@bloodbank.eg</b><br>• صفحة "تواصل معنا" لارسال رسالة مباشرة<br>• او اسألني انا! انا هنا للمساعدة 24/7';
+            }
+            
+            if (lower.includes('موقع') || lower.includes('عنوان') || lower.includes('مكان')) {
+                return 'مقرنا: القاهرة - مصر الجديدة - شارع العروبة <br>متاحون على مدار الساعة!';
+            }
+            
+            if (lower.includes('ساعات') || lower.includes('مواعيد') || lower.includes('وقت') || lower.includes('متى')) {
+                return 'نحن متواجدون على مدار <b>24 ساعة</b>، 7 ايام في الاسبوع! <br>منصتنا تعمل الكترونياً على مدار الساعة. اما مراكز التبرع فتفتح عادة من 8 صباحاً حتى 8 مساءً.';
+            }
+            
+            if (lower.includes('طوارئ') || lower.includes('استغاثة') || lower.includes('عاجل')) {
+                return 'في حالات الطوارئ:<br>• استخدم صفحة "طلب دم طارئ" في لوحة التحكم<br>• اتصل بالخط الساخن: <b>19999</b> مباشرة<br>• يمكنك البحث عن المتبرعين المتاحين في منطقتك<br>• المستشفيات يمكنها رفع طلب استغاثة للفصائل الناقصة';
+            }
+            
+            if (lower.includes('كمية') || lower.includes('كيس') || lower.includes('لتر') || lower.includes('نصف')) {
+                return 'في كل مرة تتبرع، يتم سحب حوالي <b>450-500 مل</b> من الدم (اقل من لتر واحد). هذا المقدار امن تماماً ولا يؤثر على صحتك. الجسم يعوض هذا المقدار خلال 24-48 ساعة!';
+            }
+            
+            if (lower.includes('اغذية') || lower.includes('اكل') || lower.includes('مياه') || lower.includes('عصير')) {
+                return 'قبل التبرع:<br>• اشرب كمية وفيرة من الماء<br>• تناول وجبة خفيفة صحية<br>• تجنب الدهون الثقيلة<br>بعد التبرع:<br>• استرح 10-15 دقيقة<br>• اشرب سوائل اضافية<br>• تجنب التمارين الشاقة لـ 24 ساعة<br>• تناول وجبة غنية بالحديد';
+            }
+            
+            if (lower.includes('الادمن') || lower.includes('مدير') || lower.includes('ادارة')) {
+                return 'لوحة الادمن مخصصة للمديرين فقط. كلمة المرور التجريبية هي: <b>admin123</b>.<br>الادمن يمكنه:<br>• مراجعة طلبات تسجيل المستشفيات<br>• الموافقة او الرفض على المستشفيات<br>• رؤية احصائيات المنصة';
+            }
+            
+            if (lower.includes('شكر') || lower.includes('شكراً') || lower.includes('تسلم') || lower.includes('يسلمو')) {
+                return 'العفو!  شكراً لك على اهتمامك بانقاذ الارواح. تبرعك يصنع فرقاً حقيقياً في حياة الاخرين. هل هناك شيء اخر يمكنني مساعدتك به؟';
+            }
+            
+            if (lower.includes('وداع') || lower.includes('باي') || lower.includes('مع السلامة')) {
+                return 'مع السلامة!  تمنياتي لك بالصحة والعافية. لا تتردد في العودة اذا كان لديك اي استفسار. دمك = حياة!';
+            }
+            
+            return 'شكراً لسؤالك!  يمكنك زيارة صفحة "تواصل معنا" للمزيد من المساعدة، او اسألني عن: فصائل الدم، شروط التبرع، فوائد التبرع، موانع التبرع، كيفية التسجيل، او طلبات الطوارئ.';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setLoginMode('user');
+        });
+    </script>
+</body>
+</html>
