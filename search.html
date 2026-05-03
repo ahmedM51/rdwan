@@ -380,7 +380,7 @@
                 {id: 20, name: 'مستشفى الفيوم العام', license: 'LIC-020', contactPerson: 'د. رانيا عبد الله', phone: '01066778800', email: 'info@fayoum.com', location: 'الفيوم - سنورس', status: 'approved', date: '2026-01-01'}
             ];
             
-            if (getHospitals().length === 0) {
+            if (false && getHospitals().length === 0) {
                 const inv = getInventory();
                 sampleHospitals.forEach(function(h, idx) {
                     saveHospital(h);

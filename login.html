@@ -232,6 +232,12 @@
 
     <script src="js/main.js"></script>
     <script src="js/hospital.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script type="module">
+        import { firebaseLoginEmail, getUserProfile } from './js/firebase.js';
+        window.firebaseLoginEmail = firebaseLoginEmail;
+        window.firebaseGetUserProfile = getUserProfile;
+    </script>
     <script>
         let currentLoginMode = 'user';
         let welcomeRedirectUrl = 'index.html';
@@ -286,6 +292,54 @@ function setLoginMode(mode) {
             event.preventDefault();
             const userVal = document.getElementById('loginUser').value.trim();
             const pass = document.getElementById('loginPass').value;
+
+            // Firebase-based login (preferred)
+            if (window.firebaseLoginEmail && window.firebaseGetUserProfile) {
+                (async () => {
+                    try {
+                        const email = userVal;
+                        const cred = await window.firebaseLoginEmail(email, pass);
+                        const uid = cred.user.uid;
+                        const profile = await window.firebaseGetUserProfile(uid);
+
+                        // Admin: must match the configured admin email
+                        if (email === (window.ADMIN_EMAIL || '')) {
+                            login('admin', { id: uid, email, role: 'admin', fullName: 'المدير' });
+                            showWelcomeSeal('ايها المدير', 'admin-dashboard.html');
+                            return;
+                        }
+
+                        if (!profile) {
+                            showToast('لا يوجد ملف بيانات لهذا المستخدم', 'error');
+                            return;
+                        }
+
+                        if (currentLoginMode === 'user' && profile.role !== 'donor') {
+                            showToast('هذا الحساب ليس حساب مستخدم', 'error');
+                            return;
+                        }
+
+                        if (currentLoginMode === 'hospital' && profile.role !== 'hospital') {
+                            showToast('هذا الحساب ليس حساب مستشفى', 'error');
+                            return;
+                        }
+
+                        if (profile.role === 'hospital') {
+                            login('hospital', { id: uid, ...profile });
+                            showWelcomeSeal(profile.name || profile.fullName || 'المستشفى', 'hospital-dashboard.html');
+                        } else {
+                            login('donor', { id: uid, ...profile });
+                            showWelcomeSeal(profile.fullName || 'المستخدم', 'user-dashboard.html');
+                        }
+                    } catch (e) {
+                        const msg = (e && (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password'))
+                            ? 'البيانات غير صحيحة'
+                            : 'تعذر تسجيل الدخول';
+                        showToast(msg, 'error');
+                    }
+                })();
+                return;
+            }
 
             if (currentLoginMode === 'admin') {
                 if (pass === 'admin123') {
