@@ -1,12 +1,15 @@
 body {
-    font-family: 'Tajawal', sans-serif;
+   
     background-color: #f8fafc;
     scroll-behavior: smooth;
 }
 
+
+
 ::-webkit-scrollbar {
     width: 8px;
 }
+
 
 ::-webkit-scrollbar-thumb {
     background: #ef4444;
@@ -58,8 +61,117 @@ body {
 .shadow-glow-red {
     box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
 }
+/* 1. حماية اللوجو: منع الخلفية والظل عن الرابط (وليس الأيقونة) */
+#navbar a.site-logo:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    border: none !important;
+}
 
+/* التأكد من أن الأيقونة الحمراء لا تتاثر بـ background: none */
+#navbar a.site-logo .logo-icon {
+    background: linear-gradient(to bottom right, #ef4444, #b91c1c) !important;
+}
+
+/* 2. تأثير الـ Hover المطور لجميع العناصر (باستثناء اللوجو) */
+#navbar a[href]:not(.site-logo):hover,
+.nav-item:hover,
+#mobile-menu a:not(.site-logo):hover {
+    color: #dc2626 !important;
+    transform: translateY(-2px) scale(1.05);
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(239, 68, 68, 0.08)) !important;
+    box-shadow: 
+        0 10px 25px rgba(220, 38, 38, 0.2),
+        0 0 0 4px rgba(220, 38, 38, 0.05) !important;
+    border: 1px solid rgba(220, 38, 38, 0.2) !important;
+    border-radius: 9999px;
+}
+
+/* 3. تنسيق الحالة النشطة (Active) */
+.nav-link-active,
+#navbar a[href].active:not(.site-logo) {
+    color: #dc2626 !important;
+    background: rgba(220, 38, 38, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2) !important;
+    font-weight: 800 !important;
+    border-radius: 9999px;
+}
+
+/* 4. أنيميشن نبض القلب (للأيقونة داخل اللوجو فقط) */
+#navbar .group:hover .fa-heart-pulse {
+    animation: heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* 5. روابط الموبايل */
+#mobile-menu a:hover {
+    padding-right: 25px !important;
+    border-right: 4px solid #dc2626 !important;
+    border-left: none !important;
+}
 .shadow-glow-blue {
     box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
 }
 
+
+
+
+
+/* 1. تصفير أي تأثير على اللوجو واسم الموقع تماماً */
+#navbar a.site-logo, 
+#navbar a.site-logo:hover, 
+#navbar a.site-logo:active,
+#navbar a.site-logo * {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    border: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+}
+
+/* 2. تأثير الـ Hover المطور (للعناصر الأخرى فقط) */
+/* بنستخدم :not(.site-logo) في كل حتة عشان نأكد الاستثناء */
+#navbar a[href]:not(.site-logo):hover,
+.nav-item:hover {
+    color: #dc2626 !important;
+    transform: translateY(-2px) scale(1.05); /* تقليل التكبير شوية عشان الشكل يكون أرقى */
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(239, 68, 68, 0.08)) !important;
+    box-shadow: 
+        0 10px 25px rgba(220, 38, 38, 0.2),
+        0 0 0 4px rgba(220, 38, 38, 0.05) !important;
+    border: 1px solid rgba(220, 38, 38, 0.2) !important;
+    border-radius: 9999px;
+}
+
+/* 3. تنسيق الحالة النشطة (Active) */
+#navbar a[href].active:not(.site-logo),
+.nav-link-active:not(.site-logo) {
+    color: #dc2626 !important;
+    background: rgba(220, 38, 38, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2) !important;
+    font-weight: 800 !important;
+}
+
+/* 4. أنيميشن نبض القلب (للأيقونة بس) */
+#navbar .group:hover .fa-heart-pulse {
+    animation: heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* 5. روابط الموبايل */
+#mobile-menu a:not(.site-logo):hover {
+    background: rgba(220, 38, 38, 0.1) !important;
+    padding-right: 25px !important; /* حركة لليمين عشان العربي */
+    border-right: 4px solid #dc2626 !important;
+}

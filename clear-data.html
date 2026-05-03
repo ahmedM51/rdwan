@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسح البيانات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-2xl shadow-xl text-center">
+        <i class="fa-solid fa-trash text-4xl text-red-500 mb-4"></i>
+        <h2 class="text-2xl font-bold mb-4">مسح جميع البيانات</h2>
+        <p id="status" class="text-slate-600 mb-4">جاري المسح...</p>
+        <button onclick="clearAllData()" class="bg-red-600 text-white px-6 py-3 rounded-lg font-bold">مسح الآن</button>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        function clearAllData() {
+            // مسح طلبات الدم
+            localStorage.removeItem('bloodBank_bloodRequests');
+            localStorage.setItem('bloodBank_bloodRequests', JSON.stringify([]));
+            
+            // مسح طلبات الطوارئ
+            localStorage.removeItem('bloodBank_emergencyRequests');
+            localStorage.setItem('bloodBank_emergencyRequests', JSON.stringify([]));
+            
+            // مسح قائمة الانتظار
+            localStorage.removeItem('bloodBank_waitingList');
+            localStorage.setItem('bloodBank_waitingList', JSON.stringify([]));
+            
+            document.getElementById('status').textContent = '✓ تم مسح جميع البيانات بنجاح!';
+            document.getElementById('status').className = 'text-green-600 font-bold mb-4';
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

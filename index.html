@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -27,51 +34,58 @@
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
     <nav class="fixed w-full top-0 z-50 glass" id="navbar">
-        <div class="container mx-auto px-4 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
-                    <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
-                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
-                    </div>
-                </a>
-
-                <div class="hidden md:flex items-center gap-1">
-                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-red-600 transition">الرئيسية</a>
-                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
-                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
-                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
-                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
-                    <a href="contact.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
+    <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            
+            <!-- اللوجو واسم الموقع (مستثنى بالكلاس site-logo) -->
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer group site-logo">
+                <div class="relative logo-icon text-white p-2.5 rounded-xl shadow-lg transition duration-300">
+                    <i class="fa-solid fa-heart-pulse text-2xl"></i>
                 </div>
-
-                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
-                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
-                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
-                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
+                <div>
+                    <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                    <p class="text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
                 </div>
+            </a>
 
+            <!-- الروابط في الشاشات الكبيرة -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition nav-link-active">الرئيسية</a>
+                <a href="Patient_page.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">المريض</a>
+                <a href="search.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">شروط التبرع</a>
+                <a href="benefits.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">فؤائد التبرع</a>
+
+                <a href="risks.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">موانع التبرع</a>
+                <a href="contact.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">تواصل معنا</a>
+            </div>
+
+            <!-- أزرار الدخول -->
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden sm:block font-bold text-slate-600 hover:text-red-600 transition px-3">دخول</a>
+                <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5 text-sm sm:text-base">سجل الآن</a>
+                
+                <!-- زر القائمة للموبايل -->
                 <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
                     <i class="fa-solid fa-bars-staggered"></i>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
-            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
-                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
-                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
-                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
-                <a href="benefits.html" class="p-3 font-bold text-slate-700">فوائد التبرع</a>
-                <a href="risks.html" class="p-3 font-bold text-slate-700">الموانع</a>
-                <a href="contact.html" class="p-3 font-bold text-slate-700">تواصل معنا</a>
-                <a href="hospital-dashboard.html" class="p-3 font-bold text-slate-700">المنشآت الطبية</a>
-                <a href="login.html" class="p-3 font-bold text-slate-700">دخول</a>
-                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
-            </div>
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-t border-slate-100 absolute w-full left-0 shadow-2xl overflow-hidden">
+        <div class="p-4 flex flex-col gap-1">
+            <a href="index.html" class="font-bold text-slate-700">الرئيسية</a>
+            <a href="Patient_page.html" class="font-bold text-slate-700">المريض</a>
+            <a href="search.html" class="font-bold text-slate-700">البحث عن متبرع</a>
+            <a href="terms.html" class="font-bold text-slate-700">شروط التبرع</a>
+            <a href="contact.html" class="font-bold text-slate-700">تواصل معنا</a>
+            <hr class="my-2 opacity-50">
+            <a href="login.html" class="font-bold text-slate-700">تسجيل الدخول</a>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <main class="flex-grow pt-20 min-h-screen">
         <header class="relative min-h-[80vh] flex items-center bg-slate-900 overflow-hidden">
@@ -259,13 +273,6 @@
     </div>
 
     <script src="js/main.js"></script>
-    <script src="js/firebase-config.js"></script>
-    <script type="module">
-        import { onAuth, firebaseLogout, getUserProfile } from './js/firebase.js';
-        window.onFirebaseAuth = onAuth;
-        window.firebaseLogout = firebaseLogout;
-        window.getFirebaseUserProfile = getUserProfile;
-    </script>
 
     <!-- Chatbot Widget -->
     <div id="chatbot-widget" class="fixed bottom-6 left-6 z-[90]">

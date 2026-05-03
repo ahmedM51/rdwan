@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -29,49 +36,57 @@
     <nav class="fixed w-full top-0 z-50 glass" id="navbar">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="flex justify-between items-center h-20">
+                <!-- اللوجو -->
                 <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
                     <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
                         <i class="fa-solid fa-heart-pulse text-2xl"></i>
                     </div>
                     <div>
                         <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                        <p class="text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center gap-1">
-                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
-                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-red-600 transition">البحث عن متبرع</a>
-                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
-                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
-                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
-                    <a href="contact.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
+                <!-- روابط التنقل - شاشات كبيرة -->
+                <div class="hidden md:flex items-center gap-1" id="nav-links">
+                    <a href="index.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <!-- إضافة صفحة المريض هنا -->
+                    <a href="Patient_page.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">المريض</a>
+                    <a href="search.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                     <a href="risks.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">موانع التبرع</a>
+                    <a href="contact.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
                 </div>
 
-                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
-                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                <!-- أزرار الدخول - شاشات كبيرة -->
+                <div>
                     <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
                     <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
                 </div>
 
+                <!-- زر القائمة للموبايل -->
                 <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
-                    <i class="fa-solid fa-bars-staggered"></i>
+                    <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
-            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
-                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
-                <a href="search.html" class="p-3 font-bold text-red-600">البحث</a>
-                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
-                <a href="benefits.html" class="p-3 font-bold text-slate-700">فوائد التبرع</a>
-                <a href="risks.html" class="p-3 font-bold text-slate-700">الموانع</a>
-                <a href="contact.html" class="p-3 font-bold text-slate-700">تواصل معنا</a>
-                <a href="hospital-dashboard.html" class="p-3 font-bold text-slate-700">المنشآت الطبية</a>
-                <a href="login.html" class="p-3 font-bold text-slate-700">دخول</a>
-                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl overflow-hidden">
+            <div class="p-4 flex flex-col gap-2" id="mobile-nav-links">
+                <a href="index.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الرئيسية</a>
+                <a href="Patient_page.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">المريض</a>
+                <a href="search.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الشروط</a>
+                <a href="benefits.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">فوائد التبرع</a>
+                <hr class="my-2 border-gray-100">
+                <a href="login.html" class="p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg text-center">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg font-bold shadow-md">سجل كمتبرع</a>
             </div>
         </div>
     </nav>
+
 
     <main class="flex-grow pt-28 pb-10">
         <section class="container mx-auto px-4 text-right mb-12">
@@ -336,16 +351,47 @@
         </div>
     </div>
 
-    <script src="js/main.js"></script>
-    <script src="js/firebase-config.js"></script>
-    <script type="module">
-        import { onAuth, firebaseLogout, getUserProfile } from './js/firebase.js';
-        window.onFirebaseAuth = onAuth;
-        window.firebaseLogout = firebaseLogout;
-        window.getFirebaseUserProfile = getUserProfile;
-    </script>
+<script src="js/main.js"></script>
+    <script src="js/hospital.js"></script>
     <script src="js/search.js"></script>
     <script>
+        // Force initialize hospital data if empty
+        (function forceInitHospitals() {
+            const sampleHospitals = [
+                {id: 1, name: 'مستشفى الأمل', license: 'LIC-001', contactPerson: 'د. محمد علي', phone: '01012345678', email: 'info@alamal.com', location: 'القاهرة - مدينة نصر', status: 'approved', date: '2026-01-01'},
+                {id: 2, name: 'مستشفى القصر العيني', license: 'LIC-002', contactPerson: 'د. سمير حسن', phone: '01098765432', email: 'contact@kasr.com', location: 'القاهرة - شارع القصر العيني', status: 'approved', date: '2026-01-01'},
+                {id: 3, name: 'مستشفى الشاطبي', license: 'LIC-003', contactPerson: 'د. نادية سعيد', phone: '01011223344', email: 'info@shatby.com', location: 'الإسكندرية - العطارين', status: 'approved', date: '2026-01-01'},
+                {id: 4, name: 'مستشفى المنصورة العام', license: 'LIC-004', contactPerson: 'د. أحمد فؤاد', phone: '01055667788', email: 'info@mansoura.com', location: 'المنصورة - شارع الجيش', status: 'approved', date: '2026-01-01'},
+                {id: 5, name: 'مستشفى أسيوط الجامعي', license: 'LIC-005', contactPerson: 'د. علي محمود', phone: '01099887766', email: 'info@asyut.com', location: 'أسيوط - ثالث أسيوط', status: 'approved', date: '2026-01-01'},
+                {id: 6, name: 'مستشفى طنطا العام', license: 'LIC-006', contactPerson: 'د. هالة عبد الرحمن', phone: '01022334455', email: 'info@tanta.com', location: 'طنطا - شارع الجمهورية', status: 'approved', date: '2026-01-01'},
+                {id: 7, name: 'مستشفى سوهاج الجامعي', license: 'LIC-007', contactPerson: 'د. خالد عبد الله', phone: '01033445566', email: 'info@sohag.com', location: 'سوهاج - الكوامل', status: 'approved', date: '2026-01-01'},
+                {id: 8, name: 'مستشفى قنا العام', license: 'LIC-008', contactPerson: 'د. رانيا فتحي', phone: '01044556677', email: 'info@qena.com', location: 'قنا - شارع 23 يوليو', status: 'approved', date: '2026-01-01'},
+                {id: 9, name: 'مستشفى الأقصر الدولي', license: 'LIC-009', contactPerson: 'د. محمود طارق', phone: '01055667799', email: 'info@luxor.com', location: 'الأقصر - طريق الكباش', status: 'approved', date: '2026-01-01'},
+                {id: 10, name: 'مستشفى أسوان الجامعي', license: 'LIC-010', contactPerson: 'د. سارة محسن', phone: '01066778800', email: 'info@aswan.com', location: 'أسوان - السادات', status: 'approved', date: '2026-01-01'},
+                {id: 11, name: 'مستشفى بورسعيد العام', license: 'LIC-011', contactPerson: 'د. عمرو السيد', phone: '01077889911', email: 'info@portsaid.com', location: 'بورسعيد - المناخ', status: 'approved', date: '2026-01-01'},
+                {id: 12, name: 'مستشفى السويس العام', license: 'LIC-012', contactPerson: 'د. Dina عادل', phone: '01088990022', email: 'info@suez.com', location: 'السويس - حي الأربعين', status: 'approved', date: '2026-01-01'},
+                {id: 13, name: 'مستشفى دمياط العام', license: 'LIC-013', contactPerson: 'د. هشام عبد العزيز', phone: '01099001133', email: 'info@damietta.com', location: 'دمياط - رأس البر', status: 'approved', date: '2026-01-01'},
+                {id: 14, name: 'مستشفى الإسماعيلية العام', license: 'LIC-014', contactPerson: 'د. ياسمين محمود', phone: '01000112244', email: 'info@ismailia.com', location: 'الإسماعيلية - فايد', status: 'approved', date: '2026-01-01'},
+                {id: 15, name: 'مستشفى كفر الشيخ العام', license: 'LIC-015', contactPerson: 'د. طارق سعد', phone: '01011223355', email: 'info@kafr.com', location: 'كفر الشيخ - المدينة', status: 'approved', date: '2026-01-01'},
+                {id: 16, name: 'مستشفى المنيا العام', license: 'LIC-016', contactPerson: 'د. نهى رأفت', phone: '01022334466', email: 'info@minya.com', location: 'المنيا - مغاغة', status: 'approved', date: '2026-01-01'},
+                {id: 17, name: 'مستشفى بنها الجامعي', license: 'LIC-017', contactPerson: 'د. عماد الدين فؤاد', phone: '01033445577', email: 'info@banha.com', location: 'قليوبية - بنها', status: 'approved', date: '2026-01-01'},
+                {id: 18, name: 'مستشفى الزقازيق العام', license: 'LIC-018', contactPerson: 'د. سلوى حسن', phone: '01044556688', email: 'info@zagazig.com', location: 'الشرقية - الزقازيق', status: 'approved', date: '2026-01-01'},
+                {id: 19, name: 'مستشفى المحلة الكبرى', license: 'LIC-019', contactPerson: 'د. أيمن عبد الرحمن', phone: '01055667799', email: 'info@elhalla.com', location: 'الغربية - المحلة', status: 'approved', date: '2026-01-01'},
+                {id: 20, name: 'مستشفى الفيوم العام', license: 'LIC-020', contactPerson: 'د. رانيا عبد الله', phone: '01066778800', email: 'info@fayoum.com', location: 'الفيوم - سنورس', status: 'approved', date: '2026-01-01'}
+            ];
+            
+            if (getHospitals().length === 0) {
+                const inv = getInventory();
+                sampleHospitals.forEach(function(h, idx) {
+                    saveHospital(h);
+                    var id = h.id;
+                    inv[id] = {'A+': Math.floor(Math.random() * 15) + 5, 'A-': Math.floor(Math.random() * 5) + 1, 'B+': Math.floor(Math.random() * 10) + 3, 'B-': Math.floor(Math.random() * 3) + 1, 'AB+': Math.floor(Math.random() * 5) + 1, 'AB-': Math.floor(Math.random() * 2), 'O+': Math.floor(Math.random() * 20) + 8, 'O-': Math.floor(Math.random() * 6) + 2};
+                });
+                setInventory(inv);
+                console.log('Initialized ' + sampleHospitals.length + ' hospitals');
+            }
+        })();
+
         let currentModalHospital = null;
 
         function performSearch() {
@@ -363,9 +409,8 @@
             const hospitals = getHospitals();
             const filtered = hospitals.filter(h => {
                 const matchCity = city === 'all' || (h.location && h.location.includes(city));
-                const inv = getHospitalInventory(h.id);
-                const hasBlood = inv[bloodType] > 0;
-                return matchCity && hasBlood;
+                // Show all hospitals in selected city (don't require inventory)
+                return matchCity;
             });
 
             renderHospitals(filtered, bloodType);
@@ -649,6 +694,8 @@
             return 'شكراً لسؤالك! 🤔 يمكنك زيارة صفحة "تواصل معنا" للمزيد من المساعدة، أو سأحاول مساعدتك بأفضل ما لدي.';
         }
     </script>
+
+    
 
 </body>
 </html>

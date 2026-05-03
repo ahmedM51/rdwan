@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -29,40 +36,54 @@
     <nav class="fixed w-full top-0 z-50 glass" id="navbar">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="flex justify-between items-center h-20">
+                <!-- اللوجو -->
                 <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
                     <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
                         <i class="fa-solid fa-heart-pulse text-2xl"></i>
                     </div>
                     <div>
                         <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                        <p class="text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center gap-1">
-                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
-                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
-                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
-                    <a href="benefits.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
-                    <a href="risks.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الموانع</a>
+                <!-- روابط التنقل - شاشات كبيرة -->
+                <div class="hidden md:flex items-center gap-1" id="nav-links">
+                    <a href="index.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <!-- إضافة صفحة المريض هنا -->
+                    <a href="sssssssssssssssssssssssss.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">المريض</a>
+                    <a href="search.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="contact.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
                 </div>
 
-                <div class="hidden md:flex items-center gap-4">
-                    <a href="hospital-dashboard.html" class="font-bold text-slate-600 hover:text-red-600 transition">المنشآت الطبية</a>
+                <!-- أزرار الدخول - شاشات كبيرة -->
+                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
                     <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
                     <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
                 </div>
 
+                <!-- زر القائمة للموبايل -->
                 <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
-                    <i class="fa-solid fa-bars-staggered"></i>
+                    <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
                 </button>
             </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
-            <div class="p-4 flex flex-col gap-2">
-                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
-                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
-                <a href="terms.html" class="p-3 font-bold text-slate-700">الشروط</a>
-                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg mt-2 font-bold">سجل كمتبرع</a>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl overflow-hidden">
+            <div class="p-4 flex flex-col gap-2" id="mobile-nav-links">
+                <a href="index.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الرئيسية</a>
+                <a href="patient-request.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">طلب دم (مريض)</a>
+                <a href="search.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الشروط</a>
+                <a href="benefits.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">فوائد التبرع</a>
+                <hr class="my-2 border-gray-100">
+                <a href="login.html" class="p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg text-center">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg font-bold shadow-md">سجل كمتبرع</a>
             </div>
+        </div>
     </nav>
 
     <main class="flex-grow pt-20 min-h-screen flex justify-center items-center">

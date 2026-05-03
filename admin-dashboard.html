@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -190,35 +197,12 @@
     <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
 
     <script src="js/main.js"></script>
-    <script src="js/firebase-config.js"></script>
-    <script type="module">
-        import { onAuth, firebaseLogout, getUserProfile } from './js/firebase.js';
-        window.onFirebaseAuth = onAuth;
-        window.firebaseLogout = firebaseLogout;
-        window.getFirebaseUserProfile = getUserProfile;
-    </script>
     <script src="js/hospital.js"></script>
     <script>
-        function logoutAdmin() {
-            // Prefer unified logout (supports Firebase). Fallback to legacy admin logout if needed.
-            if (typeof logout === 'function') {
-                logout();
-                return;
-            }
-            sessionStorage.removeItem('isAdminLoggedIn');
-            window.location.href = 'index.html';
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
-            // Firebase-based admin gate (when config exists)
-            if (window.FIREBASE_CONFIG) {
-                requireRole(['admin']);
-            } else {
-                // Legacy demo gate
-                if (!isAdminLoggedIn()) {
-                    window.location.href = 'admin-login.html';
-                    return;
-                }
+            if (!isAdminLoggedIn()) {
+                window.location.href = 'admin-login.html';
+                return;
             }
             renderAdminPendingTable();
             renderAdminApprovedTable();

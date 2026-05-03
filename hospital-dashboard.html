@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -29,40 +36,56 @@
     <nav class="fixed w-full top-0 z-50 glass" id="navbar">
         <div class="container mx-auto px-4 lg:px-8">
             <div class="flex justify-between items-center h-20">
+                <!-- اللوجو -->
                 <a href="index.html" class="flex items-center gap-3 cursor-pointer group">
                     <div class="relative bg-gradient-to-br from-red-500 to-red-700 text-white p-2.5 rounded-xl shadow-lg transform group-hover:scale-110 transition duration-300">
                         <i class="fa-solid fa-heart-pulse text-2xl"></i>
                     </div>
                     <div>
                         <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                        <p class="text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center gap-1">
-                    <a href="index.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
-                    <a href="search.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
-                    <a href="terms.html" class="px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                <!-- روابط التنقل - شاشات كبيرة -->
+                <div class="hidden md:flex items-center gap-1" id="nav-links">
+                    <a href="index.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">الرئيسية</a>
+                    <!-- إضافة صفحة المريض هنا -->
+                    <a href="Patient_page.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">المريض</a>
+                    <a href="search.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">البحث عن متبرع</a>
+                    <a href="terms.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">شروط التبرع</a>
+                    <a href="benefits.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">فوائد التبرع</a>
+                    <a href="contact.html" class="nav-item px-4 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 transition">تواصل معنا</a>
                 </div>
 
-                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
-                    <a href="hospital-dashboard.html" class="font-bold text-red-600 transition">لوحة المستشفى</a>
-                    <button onclick="logout()" class="font-bold text-slate-600 hover:text-red-600 transition">خروج</button>
+                <!-- أزرار الدخول - شاشات كبيرة -->
+                <div>
+                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition">دخول</a>
+                    <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">سجل الآن</a>
                 </div>
 
+                <!-- زر القائمة للموبايل -->
                 <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
-                    <i class="fa-solid fa-bars-staggered"></i>
+                    <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
-            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
-                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
-                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
-                <a href="hospital-dashboard.html" class="p-3 font-bold text-red-600">لوحة المستشفى</a>
-                <button onclick="logout()" class="p-3 font-bold text-slate-700 text-right w-full">خروج</button>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl overflow-hidden">
+            <div class="p-4 flex flex-col gap-2" id="mobile-nav-links">
+                <a href="index.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الرئيسية</a>
+                <a href="patient-request.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">طلب دم (مريض)</a>
+                <a href="search.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">الشروط</a>
+                <a href="benefits.html" class="nav-item-mobile p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg">فوائد التبرع</a>
+                <hr class="my-2 border-gray-100">
+                <a href="login.html" class="p-3 font-bold text-slate-700 hover:bg-gray-50 rounded-lg text-center">دخول</a>
+                <a href="register.html" class="p-3 bg-red-600 text-white text-center rounded-lg font-bold shadow-md">سجل كمتبرع</a>
             </div>
         </div>
     </nav>
+
 
     <main class="flex-grow pt-20 min-h-screen">
         <section class="py-16 container mx-auto px-4">
@@ -85,12 +108,15 @@
             <div class="grid lg:grid-cols-3 gap-8">
                 <!-- Left Column -->
                 <div class="lg:col-span-2 space-y-8">
-                    <!-- Inventory -->
+<!-- Inventory -->
                     <div class="bg-white rounded-3xl shadow-card p-6 border border-slate-100">
                         <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-droplet text-red-500"></i> إدارة مخزون الدم</h3>
                         <div id="inventoryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <p class="text-slate-500 text-center py-6 col-span-full">جاري التحميل...</p>
                         </div>
+<button onclick="clearAllHospitalData()" class="w-full mt-4 bg-red-100 text-red-600 font-bold py-3 rounded-xl hover:bg-red-200 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-trash"></i> مسح جميع الطلبات
+                        </button>
                     </div>
 
                     <!-- Emergency Requests -->
@@ -103,7 +129,8 @@
                                         <th class="p-4 font-bold">الفصيلة</th>
                                         <th class="p-4 font-bold">الكمية</th>
                                         <th class="p-4 font-bold">الأولوية</th>
-                                        <th class="p-4 font-bold">التاريخ</th>
+<th class="p-4 font-bold">التاريخ</th>
+                                        <th class="p-4 font-bold">الإجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="emergencyRequestsBody" class="divide-y divide-slate-100">
@@ -141,10 +168,11 @@
                             <table class="w-full text-right border-collapse">
                                 <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
                                     <tr>
-                                        <th class="p-4 font-bold">الاسم</th>
+<th class="p-4 font-bold">الاسم</th>
                                         <th class="p-4 font-bold">الفصيلة</th>
                                         <th class="p-4 font-bold">الهاتف</th>
                                         <th class="p-4 font-bold">المدينة</th>
+                                        <th class="p-4 font-bold">الإجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="hospitalDonorsBody" class="divide-y divide-slate-100">
@@ -201,10 +229,11 @@
                             <table class="w-full text-right border-collapse">
                                 <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
                                     <tr>
-                                        <th class="p-4 font-bold">م</th>
+<th class="p-4 font-bold">م</th>
                                         <th class="p-4 font-bold">الاسم</th>
                                         <th class="p-4 font-bold">الفصيلة</th>
                                         <th class="p-4 font-bold">الكمية</th>
+                                        <th class="p-4 font-bold">الإجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="hospitalWaitingBody" class="divide-y divide-slate-100">
@@ -267,29 +296,43 @@
 
     <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
 
-    <script src="js/main.js"></script>
-    <script src="js/firebase-config.js"></script>
-    <script type="module">
-        import { onAuth, firebaseLogout, getUserProfile } from './js/firebase.js';
-        window.onFirebaseAuth = onAuth;
-        window.firebaseLogout = firebaseLogout;
-        window.getFirebaseUserProfile = getUserProfile;
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            requireRole(['hospital']);
-        });
-    </script>
+<script src="js/main.js"></script>
     <script src="js/hospital.js"></script>
     <script>
+        // دالة مسح جميع الطلبات عشوائية
+        function clearAllHospitalData() {
+            if (!confirm('هل أنت متأكد من مسح جميع الطلبات؟')) return;
+            
+            const auth = getAuth();
+            if (!auth || auth.role !== 'hospital') return;
+            const hospitalId = auth.user.id;
+            
+            // مسح طلبات الدم
+            let bloodRequests = getBloodRequests();
+            bloodRequests = bloodRequests.filter(r => r.hospitalId !== hospitalId);
+            setData('bloodBank_bloodRequests', bloodRequests);
+            
+            // مسح طلبات الطوارئ
+            let emergencyRequests = getEmergencyRequests();
+            emergencyRequests = emergencyRequests.filter(r => r.hospitalId !== hospitalId);
+            setData('bloodBank_emergencyRequests', emergencyRequests);
+            
+            // مسح قائمة الانتظار
+            let waitingList = getWaitingList();
+            waitingList = waitingList.filter(p => p.hospitalId !== hospitalId);
+            setData('bloodBank_waitingList', waitingList);
+            
+            showToast('تم مسح جميع الطلبات بنجاح');
+            renderHospitalDashboard();
+        }
+
         function requireHospitalAuth() {
-            const role = getCurrentRole();
-            const user = getCurrentUser();
-            if (!role || role !== 'hospital' || !user) {
+            const auth = getAuth();
+            if (!auth || auth.role !== 'hospital') {
                 window.location.href = 'login.html';
                 return null;
             }
-            return user;
+            return auth.user;
         }
 
         document.addEventListener('DOMContentLoaded', () => {

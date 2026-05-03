@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الدم - طلب نقل دم لمريض</title>
+    <!-- استدعاء خط Cairo من جوجل لدعم اللغة العربية بشكل جميل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            padding-top: 80px; /* تعويض ارتفاع النافبار الثابت */
+        } 
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Legacy - overridden by style.css */
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b91c1c; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+   <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+    <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            
+            <!-- اللوجو واسم الموقع (مستثنى بالكلاس site-logo) -->
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer group site-logo">
+                <div class="relative logo-icon text-white p-2.5 rounded-xl shadow-lg transition duration-300">
+                    <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                    <p class="text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
+                </div>
+            </a>
+
+            <!-- الروابط في الشاشات الكبيرة -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition nav-link-active">الرئيسية</a>
+                <a href="Patient_page.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">المريض</a>
+                <a href="search.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">شروط التبرع</a>
+                <a href="benefits.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">فؤائد التبرع</a>
+
+                <a href="risks.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">موانع التبرع</a>
+                <a href="contact.html" class="nav-item px-4 py-2 font-bold text-slate-600 transition">تواصل معنا</a>
+            </div>
+
+            <!-- أزرار الدخول -->
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden sm:block font-bold text-slate-600 hover:text-red-600 transition px-3">دخول</a>
+                <a href="register.html" class="bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5 text-sm sm:text-base">سجل الآن</a>
+                
+                <!-- زر القائمة للموبايل -->
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-t border-slate-100 absolute w-full left-0 shadow-2xl overflow-hidden">
+        <div class="p-4 flex flex-col gap-1">
+            <a href="index.html" class="font-bold text-slate-700">الرئيسية</a>
+            <a href="Patient_page.html" class="font-bold text-slate-700">المريض</a>
+            <a href="search.html" class="font-bold text-slate-700">البحث عن متبرع</a>
+            <a href="terms.html" class="font-bold text-slate-700">شروط التبرع</a>
+            <a href="contact.html" class="font-bold text-slate-700">تواصل معنا</a>
+            <hr class="my-2 opacity-50">
+            <a href="login.html" class="font-bold text-slate-700">تسجيل الدخول</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow flex items-center justify-center py-10 px-4 sm:px-6">
+        <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden">
+            
+            <div class="bg-red-50 p-6 border-b border-red-100 flex items-center gap-4">
+                <div class="bg-red-100 p-3 rounded-full text-red-600">
+                    <i class="fa-solid fa-file-medical text-2xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">نموذج طلب دم</h2>
+                    
+                </div>
+            </div>
+
+            <form id="bloodRequestForm" class="p-6 sm:p-8 space-y-8">
+                
+                <!-- البيانات الشخصية -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 border-b pb-2 mb-4"><i class="fa-regular fa-id-card ml-2 text-red-500"></i>بيانات المريض الأساسية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">الاسم الرباعي <span class="text-red-500">*</span></label>
+                            <input type="text" id="fullName" required placeholder="أدخل اسمك الرباعي كما في البطاقة" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">الرقم القومي (14 رقم) <span class="text-red-500">*</span></label>
+                            <input type="text" id="nationalId" required maxlength="14" pattern="\d{14}" placeholder="أدخل الرقم القومي الخاص بك" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm">
+                            <p id="nidError" class="text-xs text-red-500 mt-1 hidden">الرقم القومي يجب أن يتكون من 14 رقماً فقط.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل المستشفيات والدم -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 border-b pb-2 mb-4"><i class="fa-solid fa-hospital-user ml-2 text-red-500"></i>بيانات المستشفى والطلب</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">فصيلة الدم <span class="text-red-500">*</span></label>
+                            <select id="bloodType" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm bg-white">
+                                <option value="" disabled selected>الفصيلة...</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">العدد المطلوب <span class="text-red-500">*</span></label>
+                            <input type="number" id="bagsCount" required min="1" max="10" value="1" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm text-center">
+                        </div>
+
+                        <!-- المستشفى الحالي -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">أين تتواجد الآن؟ <span class="text-red-500">*</span></label>
+                            <input type="text" id="currentHospital" required placeholder="اسم المستشفى المتواجد بها" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm">
+                        </div>
+
+<!-- جهة إرسال الطلب -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">إرسال الطلب إلى <span class="text-red-500">*</span></label>
+                            <select id="targetHospital" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm bg-white">
+                                <option value="" disabled selected>اختر جهة الاستلام...</option>
+                                <option value="مستشفى الأمل">مستشفى الأمل</option>
+                                <option value="بنك الدم الرئيسي">بنك الدم الرئيسي - فرع المدينة</option>
+                                <option value="القصر العيني">مستشفى القصر العيني</option>
+                                <option value="الدمرداش">مستشفى الدمرداش</option>
+                                <option value="57357">مستشفى سرطان الأطفال 57357</option>
+                                <option value="المعهد القومي">المعهد القومي للأورام</option>
+                                <option value="أخرى">جهة أخرى</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2 lg:col-span-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">وصف الحالة وتفاصيل إضافية <span class="text-red-500">*</span></label>
+                            <textarea id="medicalCondition" required rows="3" placeholder="اشرح حالتك الصحية وسبب احتياجك للدم لتسهيل عملية التقييم..." 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition shadow-sm resize-y"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- المرفقات -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-700 border-b pb-2 mb-4"><i class="fa-solid fa-cloud-arrow-up ml-2 text-red-500"></i>تحميل المستندات الهامة</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 hover:border-red-400 transition cursor-pointer relative">
+                            <input type="file" id="idCardFront" required accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileName('idCardFront', 'idCardFrontLabel')">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-regular fa-id-card text-4xl text-gray-400 mb-3"></i>
+                                <span class="text-sm font-bold text-gray-700 block mb-1">بطاقتك (الوجه الأمامي) <span class="text-red-500">*</span></span>
+                                <span id="idCardFrontLabel" class="text-xs text-gray-500">JPG, PNG</span>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 hover:border-red-400 transition cursor-pointer relative">
+                            <input type="file" id="idCardBack" required accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileName('idCardBack', 'idCardBackLabel')">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-regular fa-address-card text-4xl text-gray-400 mb-3"></i>
+                                <span class="text-sm font-bold text-gray-700 block mb-1">بطاقتك (الوجه الخلفي) <span class="text-red-500">*</span></span>
+                                <span id="idCardBackLabel" class="text-xs text-gray-500">JPG, PNG</span>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 hover:border-red-400 transition cursor-pointer relative">
+                            <input type="file" id="medicalReport" required accept=".pdf,image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileName('medicalReport', 'reportLabel')">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-file-pdf text-4xl text-gray-400 mb-3"></i>
+                                <span class="text-sm font-bold text-gray-700 block mb-1">التقرير الطبي / الإشاعة <span class="text-red-500">*</span></span>
+                                <span id="reportLabel" class="text-xs text-gray-500">PDF, JPG</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-4">
+                    <p class="text-xs text-gray-500 italic">بالضغط على إرسال، أنت تؤكد صحة البيانات المذكورة.</p>
+                    <button type="submit" id="submitBtn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-10 rounded-lg shadow-lg hover:shadow-xl transition flex items-center gap-2 transform hover:-translate-y-1">
+                        <span>إرسال الطلب الآن</span>
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Modal النجاح -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center px-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 text-green-500">
+                <i class="fa-solid fa-check text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">تم الإرسال يا بطل!</h3>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                تم توجيه طلبك إلى المستشفى المحدد بنجاح. سنقوم بمراجعة حالتك والرد عليك عبر رقم هاتفك في أسرع وقت ممكن. نتمنى لك الشفاء العاجل.
+            </p>
+            <button onclick="closeModal()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition">
+                فهمت ذلك
+            </button>
+        </div>
+    </div>
+
+<footer class="bg-slate-900 text-white pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12 text-center md:text-right">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">بنك الدم المصري</h2>
+                    <p class="text-slate-400">مشروع تخرج يهدف لإنقاذ الأرواح وتسهيل عملية التبرع بالدم في كافة أنحاء مصر.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">المعلومات الطبية</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li><a href="terms.html" class="hover:text-white cursor-pointer">شروط التبرع بالدم</a></li>
+                        <li><a href="benefits.html" class="hover:text-white cursor-pointer">فوائد التبرع الصحية</a></li>
+                        <li><a href="risks.html" class="hover:text-white cursor-pointer">موانع التبرع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-red-500">تواصل معنا</h3>
+                    <p class="text-slate-300"><i class="fa-solid fa-phone text-red-500 ml-2"></i> الخط الساخن: 19999</p>
+                    <p class="text-slate-300 mt-2"><i class="fa-solid fa-envelope text-red-500 ml-2"></i> support@bloodbank.eg</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500">جميع الحقوق محفوظة &copy; 2026</div>
+        </div>
+    </footer>
+
+<script src="js/main.js"></script>
+    <script>
+        // Check if user is logged in
+        function checkLoginAndProceed(action) {
+            const auth = getAuth();
+            if (!auth) {
+                // Show login prompt
+                if (confirm('لإجراء هذه العملية يجب تسجيل الدخول أولاً.\n\nهل تريد تسجيل الدخول الآن؟')) {
+                    window.location.href = 'login.html';
+                }
+                return false;
+            }
+            return true;
+        }
+
+        // Hospital name to ID mapping
+        const hospitalNameToId = {
+            'مستشفى الأمل': 1,
+            'بنك الدم الرئيسي': 1,
+            'القصر العيني': 2,
+            'الدمرداش': 3,
+            '57357': 10,
+            'المعهد القومي': 18,
+            'أخرى': 1
+        };
+
+        function resolveHospitalIdByName(hospitalName) {
+            const hospitals = getHospitals();
+            const match = hospitals.find(h => h.name === hospitalName);
+            if (match) return match.id;
+            return hospitalNameToId[hospitalName] || 1;
+        }
+
+        // Update hospital name in banner when selection changes
+        function updateHospitalBanner() {
+            const select = document.getElementById('targetHospital');
+            const nameDisplay = document.getElementById('selectedHospitalName');
+            if (select && nameDisplay) {
+                nameDisplay.textContent = select.options[select.selectedIndex].text;
+            }
+        }
+
+        // تحديد الرابط النشط برمجياً
+        function setActiveLink() {
+            const currentPath = window.location.pathname.split("/").pop() || "index.html";
+            const navLinks = document.querySelectorAll('.nav-item');
+            const mobileLinks = document.querySelectorAll('.nav-item-mobile');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('nav-link-active');
+                    link.classList.remove('text-slate-600');
+                }
+            });
+
+            mobileLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('nav-link-active');
+                    link.classList.remove('text-slate-700');
+                }
+            });
+        }
+
+        // تشغيل تحديد الرابط النشط عند التحميل
+        window.onload = function() {
+            setActiveLink();
+            // Add event listener to hospital dropdown
+            const targetHospital = document.getElementById('targetHospital');
+            if (targetHospital) {
+                targetHospital.addEventListener('change', updateHospitalBanner);
+            }
+        };
+
+        // وظيفة تبديل قائمة الموبايل
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars-staggered', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars-staggered');
+            }
+        }
+
+        function updateFileName(inputId, labelId) {
+            const input = document.getElementById(inputId);
+            const label = document.getElementById(labelId);
+            if (input.files && input.files.length > 0) {
+                label.textContent = "تم الرفع: " + input.files[0].name.substring(0, 15) + "...";
+                label.classList.add('text-green-600', 'font-bold');
+            } else {
+                label.textContent = "اضغط للرفع";
+                label.classList.remove('text-green-600', 'font-bold');
+            }
+        }
+
+document.getElementById('bloodRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check login first
+            if (!checkLoginAndProceed('submit')) {
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            const nid = document.getElementById('nationalId').value;
+            const targetHospital = document.getElementById('targetHospital').value;
+            
+            if (nid.length !== 14 || !/^\d+$/.test(nid)) {
+                document.getElementById('nidError').classList.remove('hidden');
+                return;
+            }
+
+            if (!targetHospital) {
+                showToast('يرجى اختيار المستشفى المرسل إليه', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري المعالجة...';
+
+            const auth = getAuth();
+            const requesterId = auth && auth.user ? auth.user.id : null;
+
+            // Get hospital ID
+            const hospitalId = resolveHospitalIdByName(targetHospital);
+
+            // Prepare blood request data
+            const bloodRequest = {
+                hospitalId: hospitalId,
+                hospitalName: targetHospital,
+                requesterId: requesterId,
+                requesterName: document.getElementById('fullName').value,
+                nationalId: nid,
+                bloodType: document.getElementById('bloodType').value,
+                quantity: document.getElementById('bagsCount').value,
+                requesterPhone: (auth && auth.user && auth.user.phone) ? auth.user.phone : '',
+                currentHospital: document.getElementById('currentHospital').value,
+                medicalCondition: document.getElementById('medicalCondition').value,
+                attachments: {
+                    idCardFront: document.getElementById('idCardFront').files[0] ? document.getElementById('idCardFront').files[0].name : null,
+                    idCardBack: document.getElementById('idCardBack').files[0] ? document.getElementById('idCardBack').files[0].name : null,
+                    medicalReport: document.getElementById('medicalReport').files[0] ? document.getElementById('medicalReport').files[0].name : null
+                },
+                status: 'pending',
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+
+            // Save to localStorage using main.js function
+            addBloodRequest(bloodRequest);
+
+            // Also add to hospital waiting list immediately
+            addToWaitingList({
+                hospitalId: hospitalId,
+                name: bloodRequest.requesterName,
+                bloodType: bloodRequest.bloodType,
+                quantity: bloodRequest.quantity,
+                requesterId: requesterId,
+                requestId: bloodRequest.id,
+                nationalId: bloodRequest.nationalId
+            });
+            
+            // Save redirect info for hospital dashboard
+            localStorage.setItem('lastBloodRequestHospital', hospitalId);
+
+            setTimeout(() => {
+                document.getElementById('successModal').classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<span>إرسال الطلب الآن</span><i class="fa-solid fa-paper-plane text-sm"></i>';
+            }, 1500);
+        });
+
+function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            // Redirect to user dashboard to follow up on request
+            window.location.href = 'user-dashboard.html';
+        }
+    </script>
+</body>
+</html>

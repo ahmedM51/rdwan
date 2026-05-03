@@ -33,65 +33,23 @@ function handleRegister(event) {
     const bloodType = bloodTypeMap[bloodTypeRaw] || bloodTypeRaw;
 
     const donor = {
+        id: Date.now(),
         fullName,
         email,
+        password,
         phone,
         bloodType,
         governorate,
         city: governorate,
         role: 'donor',
-        hospitalId: hospitalId ? parseInt(hospitalId) : null
+        hospitalId: hospitalId ? parseInt(hospitalId) : null,
+        createdAt: new Date().toLocaleDateString('ar-EG')
     };
 
-    if (!window.firebaseRegisterEmail || !window.ensureFirebaseUserProfile) {
-        // Fallback to legacy localStorage when Firebase isn't loaded
-        const legacyDonor = { ...donor, id: Date.now(), password, createdAt: new Date().toLocaleDateString('ar-EG') };
-        saveDonor(legacyDonor);
-        login('donor', legacyDonor);
-        showToast('تم إنشاء الحساب وتسجيل الدخول بنجاح! جاري التوجيه للداش بورد...');
-        setTimeout(() => window.location.href = 'user-dashboard.html', 1500);
-        return;
-    }
-
-    if (!window.FIREBASE_CONFIG) {
-        showToast('Firebase غير مُعدّ بعد. ضع بيانات config في js/firebase-config.js', 'error');
-        return;
-    }
-
-    (async () => {
-        try {
-            const user = await window.firebaseRegisterEmail(email, password);
-            await window.ensureFirebaseUserProfile(user.uid, {
-                uid: user.uid,
-                role: 'donor',
-                fullName,
-                email,
-                phone,
-                bloodType,
-                governorate,
-                city: governorate,
-                hospitalId: hospitalId ? parseInt(hospitalId) : null
-            });
-            showToast('تم إنشاء الحساب وتسجيل الدخول بنجاح! جاري التوجيه للداش بورد...');
-            setTimeout(() => window.location.href = 'user-dashboard.html', 1500);
-        } catch (e) {
-            const code = e && e.code ? String(e.code) : '';
-            if (code === 'auth/email-already-in-use') {
-                showToast('هذا البريد مسجل بالفعل. سجل الدخول من صفحة الدخول.', 'error');
-                return;
-            }
-            if (code === 'auth/weak-password') {
-                showToast('كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.', 'error');
-                return;
-            }
-            if (code === 'auth/invalid-email') {
-                showToast('البريد الإلكتروني غير صحيح.', 'error');
-                return;
-            }
-            const msg = (e && e.message) ? e.message : 'حدث خطأ أثناء إنشاء الحساب';
-            showToast(msg, 'error');
-        }
-    })();
+    saveDonor(donor);
+    login('donor', donor);
+    showToast('تم إنشاء الحساب وتسجيل الدخول بنجاح! جاري التوجيه للداش بورد...');
+    setTimeout(() => window.location.href = 'user-dashboard.html', 1500);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
